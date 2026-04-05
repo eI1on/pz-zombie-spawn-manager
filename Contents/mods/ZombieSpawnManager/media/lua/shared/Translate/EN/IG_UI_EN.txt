@@ -1,0 +1,4 @@
+IGUI_EN = {
+    IGUI_ZombieSpawnManager = "Zombie Spawn Manager",
+    IGUI_ZSM_None = "None",
+}
