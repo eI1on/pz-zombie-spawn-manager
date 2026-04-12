@@ -1,8 +1,7 @@
 id=ZombieSpawnManager
-name=Zombie Spawn Manager
+name=[B41] Zombie Spawn Manager
 description=
 poster=poster.png
 tags=Build 41,Misc,Multiplayer,Silly/Fun,Textures
 versionMin=41.0
-
-
+require=ZomboidForge
