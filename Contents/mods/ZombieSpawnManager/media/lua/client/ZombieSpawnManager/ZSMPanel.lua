@@ -8,6 +8,7 @@ require "ISUI/ISLabel"
 require "ISUI/ISSelectCursor"
 
 local ZombieSpawnManager = require("ZombieSpawnManager/Shared")
+local Theme = require("ElyonLib/UI/Theme/Theme")
 
 local ZSMPanel = ISCollapsableWindow:derive("ZSMPanel")
 ZSMPanel.instance = nil
@@ -30,28 +31,7 @@ local C = {
     STATUS_DURATION = 5000,
     SECTION_HEADER = 24,
     LIST_MIN_W = 300,
-    COLORS = {
-        BORDER = { r = 0.4, g = 0.4, b = 0.4, a = 1 },
-        BACKGROUND = { r = 0.1, g = 0.1, b = 0.1, a = 0.8 },
-        SECTION = { r = 0.1, g = 0.1, b = 0.1, a = 0.74 },
-        SECTIONALT = { r = 0.1, g = 0.1, b = 0.1, a = 0.74 },
-        FIELD = { r = 0.15, g = 0.15, b = 0.15, a = 0.82 },
-        SECTION_LINE = { r = 1.0, g = 1.0, b = 1.0, a = 0.95 },
-        TITLE = { r = 1.0, g = 1.0, b = 1.0, a = 1.0 },
-        MUTED = { r = 0.78, g = 0.78, b = 0.78, a = 1.0 },
-        POSITIVE = { r = 0.62, g = 0.88, b = 0.60, a = 1.0 },
-        INFO = { r = 0.9, g = 0.9, b = 0.9, a = 1.0 },
-        WARNING = { r = 0.95, g = 0.76, b = 0.33, a = 1.0 },
-        ERROR = { r = 0.96, g = 0.44, b = 0.44, a = 1.0 },
-        BUTTON = { r = 0.2, g = 0.2, b = 0.2, a = 0.8 },
-        BUTTON_HOVER = { r = 0.3, g = 0.3, b = 0.3, a = 0.8 },
-        BUTTON_PRIMARY = { r = 0.3, g = 0.5, b = 0.7, a = 0.8 },
-        BUTTON_PRIMARY_HOVER = { r = 0.38, g = 0.58, b = 0.78, a = 0.8 },
-        BUTTON_DANGER = { r = 0.8, g = 0.2, b = 0.2, a = 0.8 },
-        BUTTON_DANGER_HOVER = { r = 0.9, g = 0.3, b = 0.3, a = 0.8 },
-        LIST_ALT = { r = 0.15, g = 0.15, b = 0.15, a = 0.75 },
-        LIST_SELECTED = { r = 0.3, g = 0.5, b = 0.7, a = 0.9 },
-    },
+    COLORS = Theme.standardColors(),
 }
 
 local function copyColor(color)
@@ -124,43 +104,24 @@ local function collectOutfits()
 end
 
 local function setButtonStyle(button, variant)
-    local background = C.COLORS.BUTTON
-    local hover = C.COLORS.BUTTON_HOVER
-
-    if variant == "primary" then
-        background = C.COLORS.BUTTON_PRIMARY
-        hover = C.COLORS.BUTTON_PRIMARY_HOVER
-    elseif variant == "danger" then
-        background = C.COLORS.BUTTON_DANGER
-        hover = C.COLORS.BUTTON_DANGER_HOVER
-    end
-
-    button.borderColor = copyColor(C.COLORS.BORDER)
-    button.backgroundColor = copyColor(background)
-    button.backgroundColorMouseOver = copyColor(hover)
-    button.textColor = copyColor(C.COLORS.TITLE)
+    Theme.applyButtonStyle(button, variant)
 end
 
 local function setEntryStyle(entry)
-    entry.backgroundColor = copyColor(C.COLORS.FIELD)
-    entry.borderColor = copyColor(C.COLORS.BORDER)
+    Theme.applyFieldStyle(entry)
 end
 
 local function setComboStyle(combo)
-    combo.backgroundColor = copyColor(C.COLORS.FIELD)
-    combo.backgroundColorMouseOver = copyColor(C.COLORS.BUTTON_PRIMARY)
-    combo.borderColor = copyColor(C.COLORS.BORDER)
-    combo.textColor = copyColor(C.COLORS.TITLE)
+    if not combo then return end
+    local T = Theme.colors
+    combo.backgroundColor          = Theme.copy(T.panel)
+    combo.backgroundColorMouseOver = Theme.copy(T.primary)
+    combo.borderColor              = Theme.copy(T.border)
+    combo.textColor                = Theme.copy(T.text)
 end
 
 local function setListStyle(list)
-    list.backgroundColor = copyColor(C.COLORS.FIELD)
-    list.borderColor = copyColor(C.COLORS.BORDER)
-    list.drawBorder = false
-    if list.vscroll then
-        list.vscroll.backgroundColor = copyColor(C.COLORS.FIELD)
-        list.vscroll.borderColor = copyColor(C.COLORS.BORDER)
-    end
+    Theme.applyListStyle(list)
 end
 
 local function createFieldLabel(panel, text, color)
@@ -272,8 +233,8 @@ function ZSMPanel:new(x, y, width, height, playerObj)
     self.__index = self
 
     o.playerObj = playerObj or Shared.GetLocalPlayer()
-    o.backgroundColor = C.COLORS.BACKGROUND
-    o.borderColor = C.COLORS.BORDER
+    o.backgroundColor = Theme.copy(Theme.colors.background)
+    o.borderColor     = Theme.copy(Theme.colors.border)
     o.title = getText("IGUI_ZombieSpawnManager")
     o.minimumWidth = C.MIN_W
     o.minimumHeight = C.MIN_H

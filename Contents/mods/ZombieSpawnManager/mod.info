@@ -1,7 +1,7 @@
 id=ZombieSpawnManager
 name=[B41] Zombie Spawn Manager
-description=
+description=Author server-directed undead encounters: define spawn zones with radii, cooldowns, wave sizes, and interval logic; shape forge profiles for outfit, senses, and combat stats; and wire trigger modes (enter, occupy, or both) so encounters fire when players move through marked areas. Built for events, dungeons, and curated MP difficulty.
 poster=poster.png
 tags=Build 41,Misc,Multiplayer,Silly/Fun,Textures
 versionMin=41.0
-require=ZomboidForge
+require=00AccessibleFields,HiddenSandboxOptions,modoptions,ZomboidForge,ElyonLib
